@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生命農業｜讓土地重新值錢的億級計劃</title>
+<meta name="description" content="一份白話版商業計劃書：用生物發酵技術、約瑟布綠建築、常溫生物提純與 AI 區塊鏈治理，把台灣農業從加護病房帶回成長軌道。主理人：陳智博。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700;9..144,900&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4eee2; --paper-2:#ebe3d3; --ink:#1d1a15; --ink-2:#4a4339; --ink-3:#7a7062;
+  --soil:#2a2219; --forest:#1f3b2c; --forest-2:#2f5a43; --leaf:#8fb36a;
+  --accent:#d24b1f; --accent-ink:#a8360f; --line:rgba(29,26,21,.14);
+  --serif:"Noto Serif TC","Songti TC",serif; --sans:"Noto Sans TC","PingFang TC",sans-serif;
+  --num:"Fraunces","Noto Serif TC",serif;
+  --max:1180px; --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);margin:0;letter-spacing:.01em}
+h2{font-size:clamp(34px,4.6vw,58px);line-height:1.18;font-weight:900}
+h3{font-size:24px;line-height:1.35;font-weight:700}
+p{margin:0 0 1em}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums lining-nums;font-weight:900;letter-spacing:-.02em}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.24em;color:var(--accent-ink);text-transform:uppercase;margin-bottom:22px}
+.kicker::before{content:"";width:28px;height:2px;background:currentColor}
+.lede{font-size:20px;color:var(--ink-2);max-width:40em}
+.plain{display:inline-block;background:var(--ink);color:var(--paper);font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;letter-spacing:.08em;margin-right:8px;vertical-align:2px}
+section{padding:120px 0;position:relative}
+.dark{background:var(--soil);color:#efe7d6}
+.dark .lede,.dark p{color:#cfc4ae}
+.dark .kicker{color:#f08a5d}
+.green{background:var(--forest);color:#eef1e6}
+.green p,.green .lede{color:#c9d6c4}
+.green .kicker{color:#b9d98f}
+svg.i{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .2s,box-shadow .2s}
+.nav.solid{background:rgba(244,238,226,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{font-family:var(--serif);font-weight:900;font-size:19px;text-decoration:none;color:#fff;display:flex;gap:10px;align-items:center}
+.nav.solid .brand{color:var(--ink)}
+.brand b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:14px}
+.nav ul a{text-decoration:none;color:rgba(255,255,255,.85)}
+.nav.solid ul a{color:var(--ink-2)}
+.nav ul a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:99px;font-size:16px;transition:transform .15s,background .15s}
+.btn:hover{background:var(--accent-ink);transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.nav .btn{padding:9px 18px;font-size:14px}
+@media (max-width:900px){.nav ul{display:none}}
+
+/* hero */
+.hero{min-height:100vh;padding:0;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#1b1a14}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,9,.55) 0%,rgba(15,13,9,.05) 35%,rgba(15,13,9,.82) 82%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:70px;padding-top:140px;width:100%}
+.hero h1{font-size:clamp(44px,7.4vw,104px);line-height:1.06;font-weight:900;max-width:11em;text-wrap:balance}
+.hero h1 em{font-style:normal;color:#ffb48f}
+.hero .sub{font-size:clamp(18px,1.6vw,22px);max-width:34em;color:#ece4d2;margin:26px 0 34px}
+.hero .owner{font-size:14px;letter-spacing:.18em;color:#e8d9bf;margin-bottom:20px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1px solid rgba(255,255,255,.25)}
+.strip div{padding:22px 20px 0 0}
+.strip .num{font-size:clamp(34px,4vw,54px);display:block;line-height:1;color:#fff}
+.strip small{font-size:14px;color:#d8ccb4;display:block;margin-top:8px;line-height:1.5}
+@media (max-width:760px){.strip{grid-template-columns:1fr 1fr;row-gap:20px}}
+
+/* one-line explainer */
+.oneline{padding:110px 0 90px}
+.equation{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1.15fr;align-items:stretch;gap:14px;margin-top:56px}
+.eq{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 24px}
+.eq .i{width:44px;height:44px;color:var(--forest-2);margin-bottom:16px}
+.eq h3{font-size:21px;margin-bottom:6px}
+.eq p{font-size:15px;color:var(--ink-2);margin:0;line-height:1.7}
+.eq.out{background:var(--forest);color:#fff;border-color:var(--forest)}
+.eq.out p{color:#cfe0c6}.eq.out .i{color:#b9d98f}
+.op{display:grid;place-items:center;font-family:var(--num);font-size:40px;color:var(--accent);font-weight:700}
+@media (max-width:980px){.equation{grid-template-columns:1fr}.op{font-size:28px;height:20px}}
+
+/* problems */
+.prob-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:start;margin-top:60px}
+.icu{position:sticky;top:100px;background:var(--soil);color:#efe7d6;border-radius:var(--r);padding:36px;overflow:hidden}
+.icu .ecg{width:100%;height:90px;margin:6px 0 18px}
+.icu .ecg path{stroke:#f08a5d;stroke-width:2.5;fill:none;stroke-dasharray:900;stroke-dashoffset:900;animation:ecg 4s linear infinite}
+@keyframes ecg{to{stroke-dashoffset:0}}
+.icu .big{font-family:var(--serif);font-size:34px;font-weight:900;line-height:1.3}
+.icu .math{display:flex;gap:16px;align-items:flex-end;margin-top:28px;border-top:1px dashed rgba(255,255,255,.25);padding-top:22px}
+.icu .math .num{font-size:52px;color:#ffb48f;line-height:1}
+.icu .math small{font-size:14px;color:#cfc4ae;line-height:1.5}
+.plist{list-style:none;margin:0;padding:0;counter-reset:p}
+.plist li{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--line)}
+.plist li:first-child{padding-top:0}
+.plist .ic{width:52px;height:52px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;color:var(--accent-ink)}
+.plist h3{font-size:20px;margin-bottom:4px}
+.plist p{margin:0;color:var(--ink-2);font-size:16px}
+.plist .say{display:block;margin-top:8px;font-size:15px;color:var(--ink)}
+@media (max-width:900px){.prob-grid{grid-template-columns:1fr;gap:40px}.icu{position:relative;top:0}}
+
+/* versus */
+.versus{margin-top:90px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff}
+.vs-row{display:grid;grid-template-columns:180px 1fr 1fr}
+.vs-row>div{padding:22px 24px;border-top:1px solid var(--line);font-size:16px;line-height:1.65}
+.vs-row:first-child>div{border-top:0;font-weight:700;font-size:14px;letter-spacing:.12em}
+.vs-row .k{font-family:var(--serif);font-weight:700;background:var(--paper-2)}
+.vs-row .old{color:var(--ink-3)}
+.vs-row .new{background:#eef3e6;color:var(--forest)}
+.vs-row:first-child .new{background:var(--forest);color:#fff}
+.vs-row:first-child .old{background:var(--paper-2)}
+@media (max-width:760px){.vs-row{grid-template-columns:1fr}.vs-row:first-child{display:none}.vs-row .old::before{content:"傳統：";font-weight:700}.vs-row .new::before{content:"生命農業：";font-weight:700}}
+
+/* hunger */
+.hunger{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.dots-wrap{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.dots-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:24px}
+.dots{display:grid;grid-template-columns:repeat(11,1fr);gap:5px;margin:14px 0}
+.dots i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.12)}
+.dots i.on{background:#f08a5d}
+.dots.full i.on{background:#b9d98f}
+.dots-card .num{font-size:56px;line-height:1}
+.dots-card small{font-size:14px;color:#cfc4ae}
+.flaws{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:80px}
+.flaw{border-top:2px solid #f08a5d;padding-top:20px}
+.flaw h3{font-size:20px;color:#fff;margin-bottom:8px}
+.flaw p{font-size:15.5px;margin:0}
+@media (max-width:900px){.hunger,.flaws{grid-template-columns:1fr;gap:40px}}
+
+/* proof (Songzhuang) */
+.proof-head{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:end}
+.proof-head figure{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.proof-head figure img{width:100%;height:100%;object-fit:cover}
+.timeline{display:grid;grid-template-columns:repeat(5,1fr);margin-top:80px;position:relative}
+.timeline::before{content:"";position:absolute;top:27px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--forest-2),var(--accent))}
+.tl{padding-right:22px;position:relative}
+.tl .dot{width:56px;height:56px;border-radius:50%;background:var(--paper);border:2px solid var(--forest-2);display:grid;place-items:center;color:var(--forest-2);position:relative;z-index:1;margin-bottom:20px}
+.tl:last-child .dot{background:var(--accent);border-color:var(--accent);color:#fff}
+.tl .yr{font-family:var(--num);font-weight:700;font-size:15px;color:var(--accent-ink);letter-spacing:.05em}
+.tl h3{font-size:19px;margin:4px 0 8px}
+.tl p{font-size:15px;color:var(--ink-2);line-height:1.7;margin:0}
+@media (max-width:900px){.proof-head{grid-template-columns:1fr}.timeline{grid-template-columns:1fr;gap:28px}.timeline::before{top:0;bottom:0;left:27px;width:2px;height:auto;right:auto}.tl{display:grid;grid-template-columns:56px 1fr;column-gap:20px;padding:0}.tl .dot{grid-row:span 3;margin:0}}
+.sgs{margin-top:90px;display:grid;grid-template-columns:auto 1fr;gap:40px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:44px}
+.sgs .zero{font-family:var(--num);font-size:150px;line-height:.8;color:var(--accent);font-weight:900}
+.sgs blockquote{margin:0;font-family:var(--serif);font-size:23px;line-height:1.6;font-weight:500}
+.sgs cite{display:block;margin-top:14px;font-style:normal;font-size:14px;color:var(--ink-3);font-family:var(--sans)}
+@media (max-width:760px){.sgs{grid-template-columns:1fr;padding:30px}.sgs .zero{font-size:100px}}
+.annual{margin-top:90px;display:grid;grid-template-columns:1fr 1.25fr;gap:60px;align-items:center}
+.months{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.mo{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 6px;text-align:center;font-size:13px;color:var(--ink-3)}
+.mo svg{display:block;width:30px;height:30px;margin:0 auto 4px;color:var(--forest-2)}
+.mo b{display:block;font-family:var(--num);font-size:17px;color:var(--ink)}
+.cash{margin-top:16px;background:var(--forest);color:#fff;border-radius:12px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.cash .num{font-size:30px}
+@media (max-width:900px){.annual{grid-template-columns:1fr}}
+
+/* engines */
+.engine{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:80px 0;border-top:1px solid var(--line)}
+.engine:first-of-type{border-top:0}
+.engine.flip .media{order:2}
+.engine .media{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--paper-2)}
+.engine .media img{width:100%;height:100%;object-fit:cover}
+.engine .tag{font-family:var(--num);font-size:15px;font-weight:700;color:var(--accent-ink);letter-spacing:.1em}
+.engine h3{font-size:clamp(28px,3vw,38px);font-weight:900;margin:6px 0 16px}
+.engine p{color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.chips li{font-size:14px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 14px}
+@media (max-width:900px){.engine{grid-template-columns:1fr;gap:30px}.engine.flip .media{order:0}}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:22px}
+.five div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 4px;text-align:center;font-size:14px;font-weight:700}
+.five svg{display:block;width:26px;height:26px;margin:0 auto 4px;color:var(--forest-2)}
+
+/* calculator */
+.calc{grid-column:1/-1;order:3;background:var(--forest);color:#fff;border-radius:var(--r);padding:44px;display:grid;grid-template-columns:1fr 1.2fr;gap:50px;margin-top:10px}
+.calc h3{font-size:26px;margin-bottom:8px}
+.calc p{color:#c9d6c4;font-size:15.5px}
+.calc label{display:block;font-size:14px;color:#c9d6c4;margin:22px 0 8px}
+.calc output{font-family:var(--num);font-weight:700;font-size:22px;color:#fff;float:right}
+.calc input[type=range]{width:100%;accent-color:#f08a5d;height:28px}
+.bld{display:flex;align-items:flex-end;gap:34px;height:220px;margin-bottom:18px}
+.bld .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;color:#c9d6c4}
+.bld .bar{background:#c9d6c4;border-radius:6px 6px 0 0;position:relative;transition:height .25s}
+.bld .bar.plus{background:linear-gradient(180deg,#b9d98f 0,#b9d98f var(--b,9%),#c9d6c4 var(--b,9%))}
+.result{border-top:1px dashed rgba(255,255,255,.3);padding-top:18px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.result .num{font-size:clamp(44px,5vw,64px);color:#ffb48f;line-height:1}
+.result span{color:#c9d6c4;font-size:15px}
+@media (max-width:900px){.calc{grid-template-columns:1fr;padding:30px}}
+
+/* temp compare */
+.temp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.temp div{border-radius:12px;padding:18px;background:#fff;border:1px solid var(--line)}
+.temp .num{font-size:40px;line-height:1;display:block}
+.temp .hot .num{color:var(--accent)}
+.temp .cool{background:#eef3e6}
+.temp .cool .num{color:var(--forest-2)}
+.temp small{font-size:14px;color:var(--ink-2)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.trio div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14px;color:var(--ink-2);line-height:1.6}
+.trio b{display:block;font-family:var(--serif);font-size:17px;color:var(--ink);margin-bottom:4px}
+
+/* asset separation */
+.scale{display:grid;grid-template-columns:1fr 120px 1fr;gap:0;margin-top:60px;align-items:stretch}
+.side{border:1px solid rgba(255,255,255,.16);border-radius:var(--r);padding:34px;background:rgba(255,255,255,.04)}
+.side .who{font-size:13px;letter-spacing:.2em;color:#f08a5d;font-weight:700}
+.side .num{font-size:clamp(48px,6vw,84px);color:#fff;line-height:1;margin:10px 0 4px}
+.side .what{font-family:var(--serif);font-size:20px;color:#fff;margin-bottom:22px}
+.side dl{margin:0;display:grid;gap:14px}
+.side dt{font-size:13px;color:#b5a991;letter-spacing:.1em}
+.side dd{margin:0;color:#efe7d6;font-size:16px}
+.fulcrum{display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:18px;color:#f08a5d}
+.fulcrum svg{width:80px;height:80px;color:#f08a5d;stroke-width:1.2}
+@media (max-width:900px){.scale{grid-template-columns:1fr;gap:16px}.fulcrum{padding:10px 0}}
+.guard{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:70px}
+.guard div{border-top:1px solid rgba(255,255,255,.2);padding-top:18px}
+.guard h3{font-size:19px;color:#fff;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.guard p{font-size:15px;margin:0}
+.guard .i{color:#b9d98f}
+@media (max-width:900px){.guard{grid-template-columns:1fr}}
+
+/* ecosystem */
+.eco{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center}
+.eco svg.map{width:100%;height:auto}
+.eco-list{display:grid;gap:26px;margin-top:30px}
+.eco-list>div{display:grid;grid-template-columns:44px 1fr;gap:16px}
+.eco-list .n{font-family:var(--num);font-size:30px;font-weight:900;color:var(--accent)}
+.eco-list h3{font-size:19px;margin-bottom:4px}
+.eco-list p{font-size:15.5px;color:var(--ink-2);margin:0}
+@media (max-width:900px){.eco{grid-template-columns:1fr}}
+
+/* roadmap */
+.road{display:grid;gap:0;margin-top:60px}
+.stage{display:grid;grid-template-columns:140px 1fr 1fr;gap:44px;padding:56px 0;border-top:1px solid var(--line);align-items:start}
+.stage .sn{font-family:var(--num);font-size:110px;line-height:.8;font-weight:900;color:var(--paper-2);-webkit-text-stroke:1.5px var(--ink)}
+.stage .lbl{font-size:13px;letter-spacing:.2em;color:var(--accent-ink);font-weight:700}
+.stage h3{font-size:30px;font-weight:900;margin:6px 0 14px}
+.stage p{color:var(--ink-2)}
+.stage figure{margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.stage figure img{width:100%;height:100%;object-fit:cover}
+.day{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.day div{border-radius:10px;padding:14px;font-size:14px;line-height:1.55}
+.day b{display:block;font-size:13px;letter-spacing:.12em;margin-bottom:4px}
+.day .am{background:#fbf2dc}.day .pm{background:#eef3e6}.day .ev{background:var(--soil);color:#efe7d6}
+.lines5{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.lines5 li{background:var(--forest);color:#fff;border-radius:99px;padding:5px 14px;font-size:14px}
+.shield{display:grid;gap:10px;margin-top:18px}
+.shield div{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;color:var(--ink-2);line-height:1.6}
+.shield b{color:var(--ink);font-family:var(--serif)}
+.shield .lv{font-family:var(--num);font-weight:900;font-size:24px;color:var(--forest-2);line-height:1.1}
+.chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:18px}
+.chain span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px}
+.chain svg{width:18px;height:18px;color:var(--ink-3)}
+.payback{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.payback div{border-radius:12px;padding:18px;border:1px solid var(--line);background:#fff}
+.payback .num{font-size:46px;line-height:1;display:block}
+.payback .fast{background:var(--accent);border-color:var(--accent);color:#fff}
+.payback small{font-size:14px}
+@media (max-width:980px){.stage{grid-template-columns:1fr;gap:20px}.stage .sn{font-size:70px}}
+
+/* budget */
+.budget{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center;margin-top:50px}
+.donut{position:relative;max-width:420px;margin:0 auto;width:100%}
+.donut svg{width:100%;height:auto;transform:rotate(-90deg)}
+.donut .ctr{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut .ctr .num{font-size:64px;line-height:1}
+.donut .ctr small{font-size:14px;color:var(--ink-3)}
+.blist{list-style:none;margin:0;padding:0}
+.blist li{display:grid;grid-template-columns:16px 1fr auto;gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.blist .sw{width:16px;height:16px;border-radius:4px;margin-top:6px}
+.blist h3{font-size:18px}
+.blist p{font-size:14.5px;color:var(--ink-2);margin:2px 0 0;line-height:1.6}
+.blist .amt{text-align:right;font-family:var(--num);font-weight:700;font-size:22px;white-space:nowrap}
+.blist .amt small{display:block;font-family:var(--sans);font-weight:400;font-size:13px;color:var(--ink-3)}
+@media (max-width:900px){.budget{grid-template-columns:1fr}}
+
+/* financials */
+.fin-top{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:50px;border-top:1px solid rgba(255,255,255,.2);border-bottom:1px solid rgba(255,255,255,.2)}
+.fin-top div{padding:26px 22px 26px 0}
+.fin-top .num{font-size:clamp(36px,4.2vw,56px);color:#fff;line-height:1;display:block}
+.fin-top small{font-size:14px;color:#c9d6c4}
+@media (max-width:760px){.fin-top{grid-template-columns:1fr 1fr}}
+.chart-card{margin-top:50px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:30px}
+.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:#c9d6c4;margin-bottom:10px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.legend i.ln{height:3px;border-radius:2px}
+#chart{width:100%;height:auto;display:block}
+#chart text{font-family:var(--sans);fill:#c9d6c4;font-size:13px}
+#chart .bar:hover{opacity:.85}
+.tip{position:fixed;pointer-events:none;background:#fff;color:var(--ink);font-size:14px;padding:8px 12px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .12s;z-index:60;line-height:1.5}
+.tbl-wrap{overflow-x:auto;margin-top:40px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:720px}
+th,td{padding:12px 14px;text-align:right;border-bottom:1px solid rgba(255,255,255,.12);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;color:#e3ebdc}
+thead th{font-weight:700;color:#fff;font-size:14px}
+thead th small{display:block;font-weight:400;color:#b9d98f;font-size:12px}
+tbody tr.hl td{color:#ffb48f;font-weight:700}
+.note{font-size:13.5px;color:#a9b9a3;margin-top:18px}
+
+/* bottom lines */
+.protocols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:60px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.protocols div{padding:40px 32px;border-left:1px solid var(--line)}
+.protocols div:first-child{border-left:0}
+.protocols .num{font-size:72px;line-height:1;color:var(--forest-2)}
+.protocols h3{font-size:22px;margin:10px 0 8px}
+.protocols p{font-size:15.5px;color:var(--ink-2);margin:0}
+@media (max-width:900px){.protocols{grid-template-columns:1fr}.protocols div{border-left:0;border-top:1px solid var(--line)}}
+
+/* join */
+.join{background:var(--accent);color:#fff}
+.join h2{color:#fff}
+.join .lede{color:#ffe3d6}
+.join .kicker{color:#fff}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.role{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:var(--r);padding:28px 24px;display:flex;flex-direction:column}
+.role .i{width:38px;height:38px;margin-bottom:14px}
+.role h3{font-size:20px;margin-bottom:6px}
+.role p{font-size:15px;color:#ffe9df;margin:0 0 14px;flex:1}
+.role .get{font-size:14px;border-top:1px solid rgba(255,255,255,.3);padding-top:12px;color:#fff}
+.join .cta{margin-top:50px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.join .btn{background:var(--ink);font-size:18px;padding:18px 34px}
+.join .btn:hover{background:#000}
+@media (max-width:980px){.roles{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.roles{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#a89f8e;padding:60px 0;font-size:14px;line-height:1.8}
+footer .brand{color:#fff;margin-bottom:14px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-land" viewBox="0 0 32 32"><path d="M3 24h26M6 24l5-9 4 6 4-8 7 11"/><path d="M22 7a3 3 0 1 0 0 .01"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 32 32"><path d="M12 4h8M13 4v8L6 25a2 2 0 0 0 2 3h16a2 2 0 0 0 2-3l-7-13V4"/><path d="M9 20h14"/><circle cx="14" cy="23" r="1"/><circle cx="19" cy="24" r="1.2"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 32 32"><ellipse cx="16" cy="9" rx="10" ry="4"/><path d="M6 9v7c0 2.2 4.5 4 10 4s10-1.8 10-4V9M6 16v7c0 2.2 4.5 4 10 4s10-1.8 10-4v-7"/></symbol>
+  <symbol id="i-people" viewBox="0 0 32 32"><circle cx="11" cy="10" r="4"/><circle cx="22" cy="12" r="3"/><path d="M3 27c0-5 3.6-8 8-8s8 3 8 8M19 20c4 0 9 2 9 7"/></symbol>
+  <symbol id="i-tax" viewBox="0 0 32 32"><path d="M4 26h24M7 26V14M13 26V10M19 26V16M25 26V6"/><path d="M5 6l6 4 6-3 9 6" /></symbol>
+  <symbol id="i-pollute" viewBox="0 0 32 32"><path d="M3 22h26M3 27h26"/><path d="M10 22c0-4 2-5 2-8M17 22c0-3 3-4 3-8"/><path d="M14 6l2 3 2-3"/></symbol>
+  <symbol id="i-old" viewBox="0 0 32 32"><circle cx="15" cy="7" r="3"/><path d="M15 10v9l-4 9M15 19l4 9M15 13l-5 4M15 13l6 3 2 12"/></symbol>
+  <symbol id="i-house" viewBox="0 0 32 32"><path d="M4 15 16 5l12 10M7 13v14h18V13"/><path d="M12 27v-7h8v7"/></symbol>
+  <symbol id="i-storm" viewBox="0 0 32 32"><path d="M9 20a6 6 0 1 1 2-11.6A7 7 0 0 1 24 11a5 5 0 0 1-1 9.9"/><path d="M16 17l-3 6h5l-3 6"/></symbol>
+  <symbol id="i-chicken" viewBox="0 0 32 32"><path d="M8 18c0 6 4 9 9 9s9-3 9-8c0-3-2-5-5-6l-2-5a4 4 0 0 0-7 1v6c-2 0-4 1-4 3z"/><path d="M12 7l-3-2M12 9H8l3 2"/><path d="M14 27v3M19 27v3"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 32 32"><path d="M3 9h16v13H3zM19 13h5l5 5v4h-10z"/><circle cx="8" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></symbol>
+  <symbol id="i-card" viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="3"/><path d="M3 13h26M7 20h6"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 32 32"><path d="M18 4c5 1 9 5 10 10l-9 9-6-6z"/><path d="M13 17l-5 1-4 4 6 1M15 19l-1 5-4 4-1-6"/><circle cx="21" cy="11" r="2"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 32 32"><path d="M16 4s9 10 9 16a9 9 0 0 1-18 0c0-6 9-16 9-16z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 32 32"><path d="M8 24a6 6 0 0 1 1-11.9A8 8 0 0 1 24 13a5.5 5.5 0 0 1 0 11z"/></symbol>
+  <symbol id="i-seed" viewBox="0 0 32 32"><path d="M16 28V15M16 15c0-6-4-9-10-9 0 6 4 9 10 9zM16 19c0-5 4-8 10-8 0 5-4 8-10 8z"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 32 32"><path d="M4 12h16a4 4 0 1 0-4-4M4 18h22a4 4 0 1 1-4 4M4 24h10"/></symbol>
+  <symbol id="i-down" viewBox="0 0 32 32"><path d="M16 4v20M8 17l8 8 8-8M6 29h20"/></symbol>
+  <symbol id="i-chain" viewBox="0 0 32 32"><rect x="3" y="11" width="11" height="10" rx="5"/><rect x="18" y="11" width="11" height="10" rx="5"/><path d="M11 16h10"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 32 32"><rect x="6" y="14" width="20" height="14" rx="2"/><path d="M10 14V10a6 6 0 0 1 12 0v4M16 20v3"/></symbol>
+  <symbol id="i-split" viewBox="0 0 32 32"><path d="M16 3v26M4 10h24"/><path d="M4 10l-2 8h8zM28 10l-2 8h8z" transform="translate(-1 0)"/><path d="M11 29h10"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 32 32"><path d="M2 16s5-9 14-9 14 9 14 9-5 9-14 9S2 16 2 16z"/><circle cx="16" cy="16" r="4"/></symbol>
+  <symbol id="i-build" viewBox="0 0 32 32"><path d="M6 29V5h14v24M20 12h7v17M3 29h26"/><path d="M10 9h2M14 9h2M10 14h2M14 14h2M10 19h2M14 19h2M23 17h1M23 22h1"/></symbol>
+  <symbol id="i-church" viewBox="0 0 32 32"><path d="M16 2v6M13 5h6M8 29V16l8-7 8 7v13M4 29h24"/><path d="M14 29v-6a2 2 0 0 1 4 0v6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c4 4 5 8 5 12s-1 8-5 12c-4-4-5-8-5-12s1-8 5-12z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 32 32"><path d="M5 16h22M19 8l8 8-8 8"/></symbol>
+</svg>
+
+<nav class="nav" id="nav" aria-label="主選單">
+  <div class="wrap">
+    <a class="brand" href="#top"><b>生</b>生命農業</a>
+    <ul>
+      <li><a href="#problem">問題</a></li>
+      <li><a href="#proof">已驗證</a></li>
+      <li><a href="#engines">四把鑰匙</a></li>
+      <li><a href="#safe">資金安全</a></li>
+      <li><a href="#road">落地路線</a></li>
+      <li><a href="#money">財務</a></li>
+    </ul>
+    <a class="btn" href="#join">我想參與</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img src="assets/hero.jpg" width="1672" height="941" alt="清晨的農場，太陽能板下有放養的雞群，遠方是外牆種滿植物的高樓">
+  <div class="wrap">
+    <div class="owner">生命農業商業計劃書 ・ 主理人　陳智博</div>
+    <h1>讓土地<em>重新值錢</em>的<br>億級計劃</h1>
+    <p class="sub">一罐發酵母液、一塊會呼吸的布、一套不能作假的帳本——把被當成「夕陽產業」的農業，變成能賺錢、能驗證、能傳承的生命科技資產。</p>
+    <div class="cta">
+      <a class="btn" href="#join">我想參與這個計劃 <svg class="i" style="width:20px;height:20px"><use href="#i-arrow"/></svg></a>
+      <a class="btn ghost" href="#oneline">三分鐘看懂</a>
+    </div>
+    <div class="strip">
+      <div><span class="num">300+</span><small>項 SGS 農藥殘留檢測<br>全部零檢出</small></div>
+      <div><span class="num">1億</span><small>人民幣估值<br>北京宋莊已驗證</small></div>
+      <div><span class="num">+10%</span><small>綠建築容積獎勵<br>萬坪建案多 1,000 坪</small></div>
+      <div><span class="num">5年</span><small>保守回收 1 億台幣<br>最快 1.5 年</small></div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ONE LINE -->
+<section class="oneline" id="oneline">
+  <div class="wrap">
+    <div class="kicker reveal">一句話看懂</div>
+    <h2 class="reveal">不是「種菜賣菜」，<br>是把<span style="color:var(--accent)">技術變成股份</span>，把<span style="color:var(--forest-2)">土地變成資產</span>。</h2>
+    <div class="equation reveal">
+      <div class="eq"><svg class="i"><use href="#i-flask"/></svg><h3>核心技術</h3><p>獨家「老酵頭」生物發酵母液，讓作物與禽畜零農藥、零抗生素也能長得好。</p></div>
+      <div class="op" aria-hidden="true">＋</div>
+      <div class="eq"><svg class="i"><use href="#i-build"/></svg><h3>跨界應用</h3><p>同一套生物技術，延伸到綠建築、半導體材料，價值不只在餐桌上。</p></div>
+      <div class="op" aria-hidden="true">＋</div>
+      <div class="eq"><svg class="i"><use href="#i-chain"/></svg><h3>誠信系統</h3><p>AI＋區塊鏈帳本，每一筆錢、每一槽發酵都即時上鏈，沒人能作假。</p></div>
+      <div class="op" aria-hidden="true">＝</div>
+      <div class="eq out"><svg class="i"><use href="#i-rocket"/></svg><h3>可複製的億級生意</h3><p>投資人的錢放在自己掌管的專戶，技術方用技術入股——風險降到最低，報酬拉到最高。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" style="padding-top:60px">
+  <div class="wrap">
+    <div class="kicker reveal">問題 ・ 為什麼現在一定要改</div>
+    <h2 class="reveal">台灣農業，正躺在<br>加護病房裡。</h2>
+    <p class="lede reveal" style="margin-top:20px">不是農民不努力，而是遊戲規則讓「越努力、越虧錢」。這五個傷口，任何一個都足以讓一塊田倒下。</p>
+
+    <div class="prob-grid">
+      <aside class="icu reveal" aria-label="農業心電圖">
+        <svg class="ecg" viewBox="0 0 400 90" aria-hidden="true"><path d="M0 50h80l12-30 14 60 12-45 10 15h70l10-20 12 40 10-28 8 8h152"/></svg>
+        <div class="big">一分地 150 萬，<br>種什麼都回不了本。</div>
+        <p style="margin-top:14px">地價被炒高後，農作物賣出的錢連土地的利息都付不起。這不是種得好不好的問題，是數學算不過來。</p>
+        <div class="math">
+          <span class="num">ROIC &lt; 0</span>
+          <small>投入資本報酬率<br>已跌破資金成本</small>
+        </div>
+      </aside>
+      <ol class="plist">
+        <li class="reveal"><span class="ic"><svg class="i"><use href="#i-tax"/></svg></span><div><h3>地價太貴，帳永遠是負的</h3><p>土地被當成炒作標的，種田的收入覆蓋不了地價和利息。</p><span class="say"><span class="plain">白話</span>就像花一千萬買攤位，卻只能賣十塊錢的茶葉蛋。</span></div></li>
+        <li class="reveal"><span class="ic"><svg class="i"><use href="#i-pollute"/></svg></span><div><h3>好田被埋了垃圾與重金屬</h3><p>有人鑽法規漏洞，把事業廢棄物、禽畜糞便偷埋進優良農地，土地永久報廢。</p><span class="say"><span class="plain">白話</span>土地生病了，而且很多是治不好的。</span></div></li>
+        <li class="reveal"><span class="ic"><svg class="i"><use href="#i-old"/></svg></span><div><h3>年輕人不來，老農做不動</h3><p>辛苦、低薪、沒有體面感，懂生技又懂數據的新一代農場主幾乎不存在。</p><span class="say"><span class="plain">白話</span>再過十年，誰來種我們吃的東西？</span></div></li>
+        <li class="reveal"><span class="ic"><svg class="i"><use href="#i-house"/></svg></span><div><h3>溫室蓋了，錢卻收不回來</h3><p>沒有標準化生產、沒有穩定的高價通路，設備折舊變成填不滿的黑洞。</p><span class="say"><span class="plain">白話</span>買了很貴的廚具，卻沒有客人上門。</span></div></li>
+        <li class="reveal"><span class="ic"><svg class="i"><use href="#i-storm"/></svg></span><div><h3>一場颱風、一次疫情，一年白做</h3><p>小農沒有規模、沒有數據、沒有抗逆技術，收入像坐雲霄飛車。</p><span class="say"><span class="plain">白話</span>看天吃飯，天一變臉就沒飯吃。</span></div></li>
+      </ol>
+    </div>
+
+    <div class="versus reveal" role="table" aria-label="傳統農業與生命農業比較">
+      <div class="vs-row" role="row"><div role="columnheader">比什麼</div><div class="old" role="columnheader">傳統農業</div><div class="new" role="columnheader">生命農業</div></div>
+      <div class="vs-row" role="row"><div class="k" role="cell">土地效益</div><div class="old" role="cell">平面種植，一分地 150 萬，報酬率是負的</div><div class="new" role="cell">約瑟布垂直多層栽培，同樣面積產值提升 300% 以上</div></div>
+      <div class="vs-row" role="row"><div class="k" role="cell">人力</div><div class="old" role="cell">靠高齡勞力、經驗傳不下去</div><div class="new" role="cell">AIoT 數據化＋九大管理系統標準化，培養年輕「企業家農場主」</div></div>
+      <div class="vs-row" role="row"><div class="k" role="cell">抗風險</div><div class="old" role="cell">怕氣候、怕病蟲害、怕鄰田農藥飄過來</div><div class="new" role="cell">獨家生物發酵降解技術，建立自己的生物安全防線</div></div>
+      <div class="vs-row" role="row"><div class="k" role="cell">賣價</div><div class="old" role="cell">陷入價格戰，認證只要求「低殘留」</div><div class="new" role="cell">SGS 零殘留、非基改、77 種全營養，有底氣賣高價</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HIDDEN HUNGER -->
+<section class="dark">
+  <div class="wrap">
+    <div class="hunger">
+      <div class="reveal">
+        <div class="kicker">市場機會 ・ 被忽略的剛需</div>
+        <h2>吃得飽的饑荒。</h2>
+        <p class="lede" style="margin-top:20px">現代人熱量吃太多，身體需要的天然微量元素卻長期不夠。化學肥料只補得了十幾種基本元素，大自然原本提供的卻有 77 種。</p>
+        <p>這就是為什麼「真正乾淨、真正有營養」的食物，會是一個願意付高價的市場——消費者缺的不是食物，是信任。</p>
+      </div>
+      <div class="dots-wrap reveal" aria-label="化學農業與生命農業提供的元素數量比較">
+        <div class="dots-card">
+          <small>化學肥料供給</small>
+          <div class="dots" id="dotsA" aria-hidden="true"></div>
+          <span class="num" style="color:#f08a5d">13</span> <small>種基礎元素</small>
+        </div>
+        <div class="dots-card">
+          <small>生命農業供給</small>
+          <div class="dots full" id="dotsB" aria-hidden="true"></div>
+          <span class="num" style="color:#b9d98f">77</span> <small>種天然元素</small>
+        </div>
+      </div>
+    </div>
+    <div class="flaws">
+      <div class="flaw reveal"><h3>認證只要求「低殘留」</h3><p>現行有機認證的標準是「少一點」，不是「沒有」。認證成了收費門檻，而不是食安保證。</p></div>
+      <div class="flaw reveal"><h3>隔壁噴藥，你也遭殃</h3><p>鄰田的農藥、抗生素隨風飄過來，認真做無毒的農戶一夕歸零，體系卻保護不了他們。</p></div>
+      <div class="flaw reveal"><h3>疫區標籤，出口卡死</h3><p>像斯里蘭卡這樣被列為禽流感疫區的地方，再好的產品也進不了高價的國際市場。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section id="proof">
+  <div class="wrap">
+    <div class="proof-head">
+      <div class="reveal">
+        <div class="kicker">已經驗證 ・ 北京宋莊案例</div>
+        <h2>不是夢想，<br>是做過一次的事。</h2>
+        <p class="lede" style="margin-top:20px">2015 年，團隊在北京宋莊用同一套技術，把 5 位沒有農業經驗的海歸博士，帶到了一家估值 1 億人民幣的公司。</p>
+      </div>
+      <figure class="reveal"><img src="assets/chicken.jpg" width="1448" height="1086" loading="lazy" alt="山坡果園裡覓食的放養雞，前景是一箱新鮮雞蛋與枸杞"></figure>
+    </div>
+
+    <div class="timeline">
+      <div class="tl reveal"><span class="dot"><svg class="i"><use href="#i-flask"/></svg></span><div class="yr">2015</div><h3>技術入股</h3><p>5 位海歸博士帶著 200 萬人民幣，團隊用「老酵頭」技術換股份。</p></div>
+      <div class="tl reveal"><span class="dot"><svg class="i"><use href="#i-seed"/></svg></span><div class="yr">STEP 2</div><h3>枸杞驗證</h3><p>種出 SGS 檢測零殘留的枸杞，再用來養「枸杞雞／跑山雞」。</p></div>
+      <div class="tl reveal"><span class="dot"><svg class="i"><use href="#i-truck"/></svg></span><div class="yr">STEP 3</div><h3>72 小時冷鏈</h3><p>串接順豐藍冰冷鏈，72 小時送到全國客戶手上。</p></div>
+      <div class="tl reveal"><span class="dot"><svg class="i"><use href="#i-card"/></svg></span><div class="yr">STEP 4</div><h3>年卡預售</h3><p>先收錢、後出貨，一張年卡一年 12 隻，現金流先進來。</p></div>
+      <div class="tl reveal"><span class="dot"><svg class="i"><use href="#i-rocket"/></svg></span><div class="yr">2018</div><h3>估值 1 億</h3><p>股東說明會上，9 位投資人當場各投 50 萬人民幣入股。</p></div>
+    </div>
+
+    <div class="sgs reveal">
+      <div class="zero" aria-hidden="true">0</div>
+      <div>
+        <blockquote>第一批產品送檢 300 多項，結果全部零檢出。SGS 實驗室經理不敢相信，親自打電話來：這次檢測費我們出，但請從產地直接寄樣本過來。第二次，還是零。</blockquote>
+        <cite>後來，這位經理親自帶著正式報告來辦公室喝茶，主動表達長期合作的意願。</cite>
+      </div>
+    </div>
+
+    <div class="annual">
+      <div class="reveal">
+        <div class="kicker">商業模式的秘密</div>
+        <h3 style="font-size:32px;font-weight:900;margin-bottom:14px">賣的不是一隻雞，<br>是一整年的心意。</h3>
+        <p style="color:var(--ink-2)">客人一次買一年 12 隻，每個月指定寄給長官、親友或岳父母。對客人來說是體面的送禮方案；對公司來說，是<b>還沒出貨就先入帳</b>的現金流，客戶也一整年都記得你。</p>
+      </div>
+      <div class="reveal">
+        <div class="months" id="months" aria-label="年卡一年十二個月，每月寄送一隻"></div>
+        <div class="cash"><span>一張年卡 ＝ 12 隻 × 228 元人民幣</span><span class="num">¥2,736</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGINES -->
+<section id="engines" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="kicker reveal">四把鑰匙 ・ 一套技術，打開四個市場</div>
+    <h2 class="reveal">農業技術的價值，<br>不只在餐桌上。</h2>
+
+    <article class="engine">
+      <div class="media reveal"><img src="assets/ferment.webp" width="1448" height="1086" loading="lazy" alt="技術人員在一整排不鏽鋼發酵槽前用平板檢查數據"></div>
+      <div class="reveal">
+        <div class="tag">KEY 01 ・ 老酵頭</div>
+        <h3>一罐母液，就是一張股票。</h3>
+        <p>「老酵頭」是長年培養的生物發酵母液，是整個計劃的心臟。它讓作物不靠農藥也能長得健康，讓禽畜不靠抗生素也有抵抗力。</p>
+        <p>更重要的是，它可以<b>直接當成股本</b>：技術方不必拿現金出來，用技術對價入股。宋莊就是這樣開始的。</p>
+        <ul class="chips"><li>零農藥殘留</li><li>零抗生素、零激素</li><li>非基因改造</li><li>77 種天然元素</li></ul>
+      </div>
+    </article>
+
+    <article class="engine flip">
+      <div class="media reveal"><img src="assets/green.jpg" width="1448" height="1086" loading="lazy" alt="台北一棟住宅大樓的外牆與陽台覆滿以織布模組種植的垂直綠化"></div>
+      <div class="reveal">
+        <div class="tag">KEY 02 ・ 約瑟布綠建築</div>
+        <h3>一塊布，取代整片土壤。</h3>
+        <p>約瑟布源自 20 年前紡織研究所的吸濕排汗技術：把塑膠纖維「爆」出無數微小氣孔再織成布。它輕、薄，卻能同時做到五件原本互相矛盾的事——喜乾和喜濕的植物，可以種在同一塊布上。</p>
+        <div class="five" aria-label="約瑟布五大功能">
+          <div><svg class="i"><use href="#i-drop"/></svg>保水</div>
+          <div><svg class="i"><use href="#i-cloud"/></svg>保濕</div>
+          <div><svg class="i"><use href="#i-seed"/></svg>保肥</div>
+          <div><svg class="i"><use href="#i-wind"/></svg>透氣</div>
+          <div><svg class="i"><use href="#i-down"/></svg>排水</div>
+        </div>
+        <p style="margin-top:18px">掛上大樓外牆，就成了垂直農場，種植密度比平面多 <b>300%</b>。</p>
+      </div>
+
+      <div class="calc reveal" aria-labelledby="calc-t">
+        <div>
+          <h3 id="calc-t">幫建商算一筆帳</h3>
+          <p>台北市等地的綠建築規定：外牆綠化達標，可爭取 <b style="color:#fff">10% 容積獎勵</b>。也就是說，同一塊地，可以合法多蓋、多賣 10% 的坪數。拉動看看：</p>
+          <label for="area">原本可蓋的總樓地板面積 <output id="areaOut">10,000 坪</output></label>
+          <input type="range" id="area" min="2000" max="50000" step="1000" value="10000">
+          <label for="profit">每坪淨利（新台幣） <output id="profitOut">10 萬</output></label>
+          <input type="range" id="profit" min="5" max="40" step="1" value="10">
+        </div>
+        <div>
+          <div class="bld" aria-hidden="true">
+            <div class="col"><div class="bar" id="b1" style="height:80%"></div><span style="margin-top:8px">傳統建案</span></div>
+            <div class="col"><div class="bar plus" id="b2" style="height:88%"></div><span style="margin-top:8px">＋約瑟布綠化</span></div>
+          </div>
+          <div class="result" aria-live="polite">
+            <span>多出 <b id="extraArea" style="color:#fff">1,000</b> 坪，等於多賺</span>
+            <span class="num" id="extraProfit">1 億</span>
+            <span>新台幣淨利</span>
+          </div>
+          <p style="font-size:13.5px;margin-top:14px;color:#a9b9a3">試算僅供說明邏輯；實際容積獎勵依各地法規與主管機關審核為準。</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="engine">
+      <div class="reveal" style="background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px">
+        <svg viewBox="0 0 400 230" width="100%" role="img" aria-label="從石粉到高純度有機矽的常溫生物提純流程">
+          <g font-family="Noto Sans TC" font-size="13" fill="#4a4339" text-anchor="middle">
+            <circle cx="50" cy="70" r="34" fill="#ebe3d3"/><text x="50" y="66">石英砂</text><text x="50" y="82">大理石粉</text>
+            <path d="M90 70h34" stroke="#d24b1f" stroke-width="2" marker-end="url(#ar)"/>
+            <circle cx="165" cy="70" r="34" fill="#ebe3d3"/><text x="165" y="66">磨成</text><text x="165" y="82">1,000–3,000 目</text>
+            <path d="M205 70h34" stroke="#d24b1f" stroke-width="2" marker-end="url(#ar)"/>
+            <g fill="#2f5a43">
+              <rect x="248" y="40" width="18" height="60" rx="5"/><rect x="272" y="40" width="18" height="60" rx="5"/><rect x="296" y="40" width="18" height="60" rx="5"/><rect x="320" y="40" width="18" height="60" rx="5" opacity=".6"/><rect x="344" y="40" width="18" height="60" rx="5" opacity=".35"/>
+            </g>
+            <text x="305" y="122">15–50 個連續生物發酵槽</text>
+            <path d="M305 132v30" stroke="#d24b1f" stroke-width="2" marker-end="url(#ar)"/>
+            <rect x="200" y="172" width="196" height="52" rx="26" fill="#1f3b2c"/>
+            <text x="298" y="194" fill="#fff" font-weight="700">水溶性有機矽</text><text x="298" y="212" fill="#b9d98f">純度 11 個 9</text>
+            <text x="90" y="190" fill="#7a7062" font-size="12">常溫 ・ 常壓</text><text x="90" y="208" fill="#7a7062" font-size="12">生物酸 pH 2.2–2.3，不傷皮膚</text>
+          </g>
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0l10 5-10 5z" fill="#d24b1f"/></marker></defs>
+        </svg>
+      </div>
+      <div class="reveal">
+        <div class="tag">KEY 03 ・ 常溫生物提純</div>
+        <h3>不用火，也能煉出半導體材料。</h3>
+        <p>特定菌種發酵後會分泌一種超強的「生物酸」，能在常溫下把礦石分子拆開，提純出水溶性有機矽——人手碰到卻不會受傷。</p>
+        <div class="temp">
+          <div class="hot"><span class="num">1,400°C</span><small>傳統高溫熔煉：耗能、碳排高</small></div>
+          <div class="cool"><span class="num">常溫</span><small>生物發酵拆解：低耗能、近零碳排</small></div>
+        </div>
+        <p style="margin-top:18px"><span class="plain">白話</span>半導體廠最頭痛的碳排，農業技術可能有解。這是 ESG 時代最搶手的綠色替代方案。</p>
+      </div>
+    </article>
+
+    <article class="engine flip">
+      <div class="media reveal"><img src="assets/lanka.jpg" width="1448" height="1086" loading="lazy" alt="斯里蘭卡海岸漁港，彩色漁船與岸邊晾曬的海藻，背後是甘蔗田與椰林"></div>
+      <div class="reveal">
+        <div class="tag">KEY 04 ・ 斯里蘭卡資源</div>
+        <h3>別人眼中的廢料，<br>是我們的黃金原料。</h3>
+        <p>台灣地貴、人貴、原料貴。斯里蘭卡三種當地幾乎不值錢的天然資源，經過生物發酵，就變成高階營養源與生物飼料：</p>
+        <div class="trio">
+          <div><b>漁港魚精</b>魚蝦蟹下腳料，發酵成天然蛋白與胺基酸</div>
+          <div><b>海藻海帶</b>提取 77 種天然元素與海洋活性物質</div>
+          <div><b>甘蔗糖蜜</b>糖廠副產品，發酵的最佳天然碳源</div>
+        </div>
+        <p style="margin-top:18px"><span class="plain">白話</span>成本壓到最低，品質拉到最高——這就是利潤空間。</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- SAFE MONEY -->
+<section class="dark" id="safe">
+  <div class="wrap">
+    <div class="kicker reveal">資金安全 ・ 資產權責分離</div>
+    <h2 class="reveal">你的錢，由你自己管。<br>我們的技術，由我們負責。</h2>
+    <p class="lede reveal" style="margin-top:20px">大部分合作失敗，不是生意不好，而是錢和權搞不清楚。這個計劃一開始就把兩邊切乾淨：</p>
+
+    <div class="scale">
+      <div class="side reveal">
+        <div class="who">資本方 ・ 投資人</div>
+        <div class="num">1 億</div>
+        <div class="what">新台幣現金，全數存在公司專戶</div>
+        <dl>
+          <div><dt>擔任</dt><dd>董事長、CEO、行政財務主管</dd></div>
+          <div><dt>掌握</dt><dd>所有資金動向與簽核權</dd></div>
+          <div><dt>保障</dt><dd>錢不會流進任何個人口袋——資金風險趨近於零</dd></div>
+        </dl>
+      </div>
+      <div class="fulcrum reveal" aria-hidden="true">
+        <div><svg class="i"><use href="#i-split"/></svg><br>對等<br>入股</div>
+      </div>
+      <div class="side reveal">
+        <div class="who">技術方 ・ 生命農業</div>
+        <div class="num">1 億</div>
+        <div class="what">「老酵頭」核心技術作價入股</div>
+        <dl>
+          <div><dt>擔任</dt><dd>CTO 技術總監、審計財務長、AI 長</dd></div>
+          <div><dt>掌握</dt><dd>發酵配方、生產工藝、財務審計與區塊鏈數據</dd></div>
+          <div><dt>保障</dt><dd>核心技術不外流、品質標準不妥協</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <h3 class="reveal" style="color:#fff;margin-top:90px;font-size:28px">三個最常讓合作破局的漏洞，事先就堵住</h3>
+    <div class="guard">
+      <div class="reveal"><h3><svg class="i"><use href="#i-chain"/></svg>假帳、小金庫</h3><p>所有進銷存與資金流水即時寫進區塊鏈帳本，寫入就不能改，股東即時看得到。</p></div>
+      <div class="reveal"><h3><svg class="i"><use href="#i-eye"/></svg>偷加化學肥料</h3><p>AIoT 自動監測每一槽發酵參數，再加上 SGS 隨機抽樣，想作假的成本遠大於好處。</p></div>
+      <div class="reveal"><h3><svg class="i"><use href="#i-lock"/></svg>搶經營權</h3><p>錢歸錢、技術歸技術，權責邊界寫清楚，誰也不用擔心被架空。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section>
+  <div class="wrap eco">
+    <div class="reveal">
+      <svg class="map" viewBox="0 0 460 420" role="img" aria-label="生態系結構：母公司授權綠建築子公司，建設公司股東把同業轉為客戶，教會青年成為農場主，海外夥伴提供基地">
+        <g fill="none" stroke="#7a7062" stroke-width="1.4" stroke-dasharray="4 5">
+          <path d="M230 110v70"/><path d="M230 250 110 330"/><path d="M230 250l120 80"/><path d="M110 360h240"/>
+          <path d="M150 80 60 180"/><path d="M310 80l90 100"/>
+        </g>
+        <g font-family="Noto Sans TC" text-anchor="middle">
+          <circle cx="230" cy="70" r="54" fill="#1f3b2c"/>
+          <text x="230" y="64" fill="#fff" font-size="16" font-weight="700">生命農業</text><text x="230" y="84" fill="#b9d98f" font-size="12">母公司 ・ 技術授權</text>
+          <circle cx="230" cy="215" r="44" fill="#d24b1f"/>
+          <text x="230" y="210" fill="#fff" font-size="15" font-weight="700">綠建築</text><text x="230" y="228" fill="#ffe3d6" font-size="12">子公司</text>
+          <circle cx="110" cy="350" r="40" fill="#fff" stroke="#1d1a15"/>
+          <text x="110" y="346" fill="#1d1a15" font-size="13" font-weight="700">建設公司</text><text x="110" y="363" fill="#7a7062" font-size="11">P Team 股東</text>
+          <circle cx="350" cy="350" r="40" fill="#fff" stroke="#1d1a15"/>
+          <text x="350" y="346" fill="#1d1a15" font-size="13" font-weight="700">同業建商</text><text x="350" y="363" fill="#7a7062" font-size="11">變成客戶</text>
+          <circle cx="60" cy="200" r="38" fill="#ebe3d3"/>
+          <text x="60" y="196" fill="#1d1a15" font-size="13" font-weight="700">教會青年</text><text x="60" y="213" fill="#7a7062" font-size="11">企業家農場主</text>
+          <circle cx="400" cy="200" r="38" fill="#ebe3d3"/>
+          <text x="400" y="196" fill="#1d1a15" font-size="13" font-weight="700">海外夥伴</text><text x="400" y="213" fill="#7a7062" font-size="11">斯里蘭卡基地</text>
+          <text x="230" y="394" fill="#a8360f" font-size="12">共享綠容積紅利</text>
+        </g>
+      </svg>
+    </div>
+    <div class="reveal">
+      <div class="kicker">生態系 ・ 讓對手變客戶</div>
+      <h2 style="font-size:clamp(30px,3.8vw,48px)">不是單打獨鬥，<br>是一張越織越大的網。</h2>
+      <div class="eco-list">
+        <div><span class="n">1</span><div><h3>P Team：把競爭對手變成顧客</h3><p>邀請上市櫃建設公司高層成為綠建築子公司股東。他們的同業不再是對手，而是來採購約瑟布工程、一起分綠容積紅利的客戶。</p></div></div>
+        <div><span class="n">2</span><div><h3>農業宣教：讓青年有體面的出路</h3><p>從神學院與教會招募青年，訓練成懂生技、懂 AIoT 的現代農場主，再派往海外基地落地——使命與收入不再二選一。</p></div></div>
+        <div><span class="n">3</span><div><h3>跨國網絡：在地有人、有地</h3><p>透過 BNI 等國際商務網絡，連結斯里蘭卡在地企業家與教會夥伴家族的土地資源，進行合資擴展。</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="road" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="kicker reveal">落地路線 ・ 四個階段</div>
+    <h2 class="reveal">願景很大，<br>但每一步都踩得到地。</h2>
+
+    <div class="road">
+      <div class="stage">
+        <div class="sn reveal" aria-hidden="true">01</div>
+        <div class="reveal">
+          <div class="lbl">第一階段 ・ 屏東示範與培訓基地</div>
+          <h3>先做給大家看，<br>再教會更多人做。</h3>
+          <p>約 5 甲場域、2,000 平方公尺建築，加上合作夥伴提供的 2.5 甲太陽能光電地——已和台電簽下長期售電合約，<b>基地一開始就有穩定的底層現金流</b>。</p>
+          <p style="margin:14px 0 0">太陽能板下打造五條生物資源循環線：</p>
+          <ul class="lines5"><li>生物飼料</li><li>生物肥料</li><li>生物墊料</li><li>生物燃料</li><li>生物電料</li></ul>
+          <div class="day" aria-label="培訓日程">
+            <div class="am"><b>上午 ・ 理論</b>真理架構＋農業九大管理系統</div>
+            <div class="pm"><b>下午 ・ 實作</b>發酵、約瑟布栽培、AIoT 環控</div>
+            <div class="ev"><b>晚上 ・ 凝聚</b>敬拜、靈修、心得交流</div>
+          </div>
+        </div>
+        <figure class="reveal"><img src="assets/youth.webp" width="1448" height="1086" loading="lazy" alt="一群年輕人在太陽能板旁的培訓農場，圍著植栽床看平板上的感測數據"></figure>
+      </div>
+
+      <div class="stage">
+        <div class="sn reveal" aria-hidden="true">02</div>
+        <div class="reveal">
+          <div class="lbl">第二階段 ・ 斯里蘭卡量產基地</div>
+          <h3>在疫區，<br>養出能出口的雞。</h3>
+          <p>利用當地低成本原料大量生產，並用三道生化防線，突破禽流感疫區的出口封鎖：</p>
+        </div>
+        <div class="reveal">
+          <div class="shield">
+            <div><span class="lv">1</span><span><b>生源營養源</b>　啟動禽鳥自身免疫，長出強壯的天然抵抗力</span></div>
+            <div><span class="lv">2</span><span><b>口服生物劑</b>　在腸道建立防線，阻斷病毒複製</span></div>
+            <div><span class="lv">3</span><span><b>殼聚糖／甲殼素</b>　精準調控濃度，達成 85% 以上高存活率</span></div>
+          </div>
+          <p style="margin-top:16px;color:var(--ink-2)"><span class="plain">白話</span>別人進不去的市場，就是我們沒有競爭者的市場。</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="sn reveal" aria-hidden="true">03</div>
+        <div class="reveal">
+          <div class="lbl">第三階段 ・ AI ＋ 區塊鏈誠信防線</div>
+          <h3>讓「作假」<br>變成不可能的事。</h3>
+          <p>導入溫哥華團隊開發的 KRP／AMI／ERP 系統——這套底層曾支援燦坤等大型企業、經過數十億台幣規模的市場驗證。</p>
+        </div>
+        <div class="reveal">
+          <div class="chain" aria-label="數據上鏈流程">
+            <span>感測器與 AIoT</span><svg class="i"><use href="#i-arrow"/></svg>
+            <span>發酵參數／生產／進銷存／金流</span><svg class="i"><use href="#i-arrow"/></svg>
+            <span>即時上鏈</span><svg class="i"><use href="#i-arrow"/></svg>
+            <span style="background:var(--forest);color:#fff;border-color:var(--forest)">股東同步看見，不可篡改</span>
+          </div>
+          <p style="margin-top:18px;color:var(--ink-2)"><span class="plain">白話</span>不靠人品擔保，靠系統擔保。信任，變成一種基礎建設。</p>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="sn reveal" aria-hidden="true">04</div>
+        <div class="reveal">
+          <div class="lbl">第四階段 ・ 資本化與回收</div>
+          <h3>從終點倒推，<br>每個數字都算過。</h3>
+          <p>財務模型用「倒算法」：先定一隻跑山雞賣新台幣 320 元，再倒推需要的出欄量、飼料成本、營運費用與建置費用。</p>
+        </div>
+        <div class="reveal">
+          <div class="payback">
+            <div><span class="num">5 年</span><small>保守估計：完全打平，回收 1 億台幣初始資本</small></div>
+            <div class="fast"><span class="num">1.5 年</span><small>最佳情境：突破疫區＋垂直養殖＋年卡預售同步到位</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section id="money">
+  <div class="wrap">
+    <div class="kicker reveal">資金用途 ・ 每一塊錢都有去處</div>
+    <h2 class="reveal">1 億元，怎麼花？</h2>
+    <div class="budget">
+      <div class="donut reveal">
+        <svg viewBox="0 0 42 42" id="donut" role="img" aria-label="資金分配：海外基地 40%、屏東基地 20%、人才培訓 15%、預備金 15%、系統建置 10%"></svg>
+        <div class="ctr"><span class="num">1億</span><small>新台幣 ・ 分階段撥用</small></div>
+      </div>
+      <ul class="blist reveal" id="blist"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCIALS -->
+<section class="green">
+  <div class="wrap">
+    <div class="kicker reveal">五年財務預估</div>
+    <h2 class="reveal">第二年轉正，<br>第五年累積報酬超過 9 倍。</h2>
+    <div class="fin-top reveal">
+      <div><span class="num">16 億</span><small>第五年營收（新台幣）</small></div>
+      <div><span class="num">44%</span><small>第五年 EBITDA 利潤率</small></div>
+      <div><span class="num">500 萬</span><small>第五年跑山雞出欄（隻）</small></div>
+      <div><span class="num">936%</span><small>五年累積投資報酬率</small></div>
+    </div>
+    <div class="chart-card reveal">
+      <div class="legend">
+        <span><i style="background:#c9d6c4"></i>營業收入</span>
+        <span><i style="background:#b9d98f"></i>EBITDA</span>
+        <span><i class="ln" style="background:#ffb48f"></i>累積自由現金流</span>
+        <span style="margin-left:auto;font-size:13px">單位：新台幣萬元</span>
+      </div>
+      <svg id="chart" viewBox="0 0 900 380" role="img" aria-label="五年營收、EBITDA 與累積自由現金流圖表"></svg>
+    </div>
+    <div class="tbl-wrap reveal">
+      <table>
+        <thead><tr><th>單位：新台幣萬元</th><th>Year 1<small>建置驗證</small></th><th>Year 2<small>海外量產</small></th><th>Year 3<small>規模擴張</small></th><th>Year 4<small>全面資本化</small></th><th>Year 5<small>資本回收</small></th></tr></thead>
+        <tbody>
+          <tr><td>跑山雞出欄量（萬隻）</td><td>10</td><td>100</td><td>200</td><td>350</td><td>500</td></tr>
+          <tr><td>營業收入</td><td>3,200</td><td>32,000</td><td>64,000</td><td>112,000</td><td>160,000</td></tr>
+          <tr><td>成本與營運費用</td><td>2,800</td><td>22,400</td><td>41,600</td><td>67,200</td><td>89,600</td></tr>
+          <tr><td>EBITDA</td><td>400</td><td>9,600</td><td>22,400</td><td>44,800</td><td>70,400</td></tr>
+          <tr><td>EBITDA 利潤率</td><td>12.5%</td><td>30.0%</td><td>35.0%</td><td>40.0%</td><td>44.0%</td></tr>
+          <tr><td>稅後淨利</td><td>200</td><td>6,400</td><td>15,000</td><td>29,000</td><td>45,000</td></tr>
+          <tr><td>累積自由現金流</td><td>-1,800</td><td>4,600</td><td>19,600</td><td>48,600</td><td>93,600</td></tr>
+          <tr class="hl"><td>累積投資報酬率</td><td>-18%</td><td>46%</td><td>196%</td><td>486%</td><td>936%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">以上為計劃書之財務預估，以每隻跑山雞新台幣 320 元為基準單價，計入年卡預售現金流與斯里蘭卡原料成本優勢；第三年起另計綠建築授權與有機矽中試的潛在溢價（未完全反映於上表）。實際結果將受市場、法規、生物安全與執行進度影響，非保證報酬。</p>
+  </div>
+</section>
+
+<!-- PROTOCOLS -->
+<section>
+  <div class="wrap">
+    <div class="kicker reveal">不妥協的底線</div>
+    <h2 class="reveal">比法規更嚴格的三條線。</h2>
+    <p class="lede reveal" style="margin-top:20px">賺錢之外，這個計劃更想做一件事：讓土地回到起初的美好，讓下一代吃得安心、活得有尊嚴。</p>
+    <div class="protocols reveal">
+      <div><span class="num">0</span><h3>零殘留</h3><p>不是「低於標準」，是一項都驗不出來。SGS 300 多項檢測為證。</p></div>
+      <div><span class="num">Non‑GMO</span><h3>非基因改造</h3><p>技術用來還原與守護自然，不是重寫生命本身的設計。</p></div>
+      <div><span class="num">77</span><h3>全營養</h3><p>補回化學農業缺少的天然元素，作物不只被種出來，而是真正餵養人。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join" id="join">
+  <div class="wrap">
+    <div class="kicker reveal">參與這個計劃</div>
+    <h2 class="reveal">在商業利潤與使命的交會點，<br>這裡有你的位置。</h2>
+    <p class="lede reveal" style="margin-top:20px">我們正在尋找有戰略眼光的夥伴。不論你帶來的是資金、土地、案場、通路，還是一顆願意投入的心。</p>
+    <div class="roles">
+      <div class="role reveal"><svg class="i"><use href="#i-coin"/></svg><h3>投資人</h3><p>想要一個資金自己掌管、數據即時透明，又有實戰案例的投資標的。</p><div class="get">你得到：董事長／CEO 席位與財務簽核權</div></div>
+      <div class="role reveal"><svg class="i"><use href="#i-build"/></svg><h3>建商 ・ 建築師</h3><p>手上有新建案或都更案，想同時拿下 ESG 評級與 10% 容積獎勵。</p><div class="get">你得到：約瑟布綠化工程與綠容積紅利</div></div>
+      <div class="role reveal"><svg class="i"><use href="#i-church"/></svg><h3>教會 ・ 青年</h3><p>相信信仰可以落地成事業，想學一門讓自己與他人都能站起來的本事。</p><div class="get">你得到：生技＋AIoT 農場主完整培訓</div></div>
+      <div class="role reveal"><svg class="i"><use href="#i-globe"/></svg><h3>土地 ・ 通路夥伴</h3><p>在台灣或海外擁有土地、漁港、糖廠、冷鏈或高端通路資源。</p><div class="get">你得到：合資擴展與長期供應合作</div></div>
+    </div>
+    <div class="cta reveal">
+      <a class="btn" href="https://event.bymyway.com/curated/qiu-yurong/#join" target="_blank" rel="noopener">留下聯絡資料，我想參與 <svg class="i" style="width:20px;height:20px"><use href="#i-arrow"/></svg></a>
+      <span style="color:#ffe3d6;font-size:15px">將開啟計劃報名頁，團隊會主動與你聯繫。</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><b>生</b>生命農業商業計劃書</div>
+    <p>主理人：陳智博</p>
+    <p style="max-width:52em">本頁內容整理自《生命農業與億級商業落地商業計劃書》。文中所述之技術指標、檢測結果、法規獎勵與財務數字，為計劃書所載之主張、案例與預估，實際成果需視個案條件、第三方驗證與主管機關審核而定，不構成任何投資保證或要約。</p>
+  </div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+// nav
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('solid',scrollY>window.innerHeight*0.7);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// dots 13 vs 77
+const mk=(id,on)=>{const el=document.getElementById(id);for(let i=0;i<77;i++){const d=document.createElement('i');if(i<on)d.className='on';el.appendChild(d)}};
+mk('dotsA',13);mk('dotsB',77);
+
+// months
+const ms=document.getElementById('months');
+for(let m=1;m<=12;m++){ms.insertAdjacentHTML('beforeend',`<div class="mo"><svg class="i"><use href="#i-chicken"/></svg><b>${m}月</b>寄一隻</div>`)}
+
+// calculator
+const area=document.getElementById('area'),profit=document.getElementById('profit');
+const fmt=n=>n.toLocaleString('zh-TW');
+function money(wan){ // wan = 萬
+  if(wan>=10000){const y=wan/10000;return (Number.isInteger(y)?y:y.toFixed(1))+' 億'}
+  return fmt(Math.round(wan))+' 萬';
+}
+function calc(){
+  const a=+area.value,p=+profit.value,extra=a*0.1;
+  document.getElementById('areaOut').textContent=fmt(a)+' 坪';
+  document.getElementById('profitOut').textContent=p+' 萬';
+  document.getElementById('extraArea').textContent=fmt(extra);
+  document.getElementById('extraProfit').textContent=money(extra*p);
+  const h=30+ (a-2000)/48000*45;
+  document.getElementById('b1').style.height=h+'%';
+  document.getElementById('b2').style.height=(h*1.1)+'%';
+}
+area.addEventListener('input',calc);profit.addEventListener('input',calc);calc();
+
+// budget donut
+const B=[
+ {n:'斯里蘭卡海外生產基地與供應鏈',p:40,c:'#1f3b2c',d:'養殖基地、魚精／海藻／糖蜜採購鏈、突破疫區出口通道'},
+ {n:'屏東示範基地與 AI 設備',p:20,c:'#d24b1f',d:'約 5 甲場域、太陽能空間整合、五大生物流水線、AIoT 測試'},
+ {n:'人才培訓與農業宣教基金',p:15,c:'#8fb36a',d:'神學院與教會青年訓練成生技＋AI 農場主與企業家'},
+ {n:'預備營運金與風險準備',p:15,c:'#c9b48f',d:'因應市場波動、生物安全風險與日常周轉'},
+ {n:'區塊鏈與 AIoT 系統整合',p:10,c:'#4a4339',d:'KRP／AMI／ERP 不可篡改帳本系統部署'}
+];
+const dn=document.getElementById('donut'),bl=document.getElementById('blist');
+let off=0;const R=15.9155;
+dn.innerHTML=`<circle cx="21" cy="21" r="${R}" fill="none" stroke="#ebe3d3" stroke-width="6"/>`;
+B.forEach(b=>{
+  dn.insertAdjacentHTML('beforeend',`<circle cx="21" cy="21" r="${R}" fill="none" stroke="${b.c}" stroke-width="6" stroke-dasharray="${b.p-0.6} ${100-b.p+0.6}" stroke-dashoffset="${-off}"><title>${b.n} ${b.p}%</title></circle>`);
+  off+=b.p;
+  bl.insertAdjacentHTML('beforeend',`<li><span class="sw" style="background:${b.c}"></span><div><h3>${b.n}</h3><p>${b.d}</p></div><div class="amt">${fmt(b.p*100)} 萬<small>${b.p}%</small></div></li>`);
+});
+
+// chart
+const Y=['Year 1','Year 2','Year 3','Year 4','Year 5'];
+const rev=[3200,32000,64000,112000,160000],eb=[400,9600,22400,44800,70400],fcf=[-1800,4600,19600,48600,93600];
+const svg=document.getElementById('chart'),W=900,H=380,L=70,Rr=20,T=20,Bm=40;
+const max=170000,min=-10000;
+const y=v=>T+(max-v)/(max-min)*(H-T-Bm);
+const gw=(W-L-Rr)/5;
+let s='';
+[0,40000,80000,120000,160000].forEach(t=>{s+=`<line x1="${L}" x2="${W-Rr}" y1="${y(t)}" y2="${y(t)}" stroke="rgba(255,255,255,${t===0?.35:.1})"/><text x="${L-10}" y="${y(t)+4}" text-anchor="end">${fmt(t)}</text>`});
+const pts=[];
+Y.forEach((lab,i)=>{
+  const x0=L+i*gw+gw*0.18,bw=gw*0.3;
+  s+=`<rect class="bar" data-t="${lab}　營業收入 ${fmt(rev[i])} 萬" x="${x0}" y="${y(rev[i])}" width="${bw}" height="${y(0)-y(rev[i])}" rx="3" fill="#c9d6c4"/>`;
+  s+=`<rect class="bar" data-t="${lab}　EBITDA ${fmt(eb[i])} 萬" x="${x0+bw+4}" y="${y(eb[i])}" width="${bw}" height="${y(0)-y(eb[i])}" rx="3" fill="#b9d98f"/>`;
+  s+=`<text x="${L+i*gw+gw/2}" y="${H-12}" text-anchor="middle">${lab}</text>`;
+  pts.push([L+i*gw+gw/2,y(fcf[i])]);
+});
+s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ffb48f" stroke-width="3" stroke-linejoin="round"/>`;
+pts.forEach((p,i)=>{s+=`<circle class="bar" data-t="${Y[i]}　累積自由現金流 ${fmt(fcf[i])} 萬" cx="${p[0]}" cy="${p[1]}" r="6" fill="#1f3b2c" stroke="#ffb48f" stroke-width="3"/>`});
+s+=`<text x="${pts[4][0]-gw*0.36}" y="${pts[4][1]+5}" text-anchor="end" style="fill:#ffb48f;font-weight:700">累積 93,600 萬</text>`;
+svg.innerHTML=s;
+const tip=document.getElementById('tip');
+svg.addEventListener('mousemove',e=>{const t=e.target.dataset&&e.target.dataset.t;if(t){tip.textContent=t;tip.style.opacity=1;tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY-36)+'px'}else tip.style.opacity=0});
+svg.addEventListener('mouseleave',()=>tip.style.opacity=0);
+</script>
+</body>
+</html>
